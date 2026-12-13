@@ -17,6 +17,8 @@ struct TravelMapView: View {
     @State private var position: MapCameraPosition = .automatic
     @State private var selectedCountry: VisitedCountry?
     @State private var isShowingDetail = false
+    @State private var isShowingAddSheet = false
+    @State private var isShowingImportSheet = false
 
     @StateObject private var borderLoader = CountryBorderLoader.shared
 
@@ -143,6 +145,26 @@ struct TravelMapView: View {
                     CountryDetailView(visitedCountry: selected)
                 }
             }
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button {
+                        isShowingImportSheet = true
+                    } label: {
+                        Image(systemName: "photo.badge.plus")
+                    }
+                    .tint(.primary)
+                }
+
+                ToolbarItem(placement: .primaryAction) {
+                    Button {
+                        isShowingAddSheet = true
+                    } label: {
+                        Image(systemName: "plus.circle.fill")
+                            .font(.title3)
+                    }
+                    .tint(.primary)
+                }
+            }
             .onAppear {
                 borderLoader.loadBordersIfNeeded()
             }
@@ -155,6 +177,12 @@ struct TravelMapView: View {
                         ))
                     }
                 }
+            }
+            .sheet(isPresented: $isShowingAddSheet) {
+                AddCountryView()
+            }
+            .sheet(isPresented: $isShowingImportSheet) {
+                PhotoImportView()
             }
         }
     }
