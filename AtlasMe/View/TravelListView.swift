@@ -86,14 +86,6 @@ struct TravelListView: View {
             .searchable(text: $searchText, prompt: "Search visited countries...")
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    Button {
-                        isShowingImportSheet = true
-                    } label: {
-                        Image(systemName: "photo.badge.plus")
-                    }
-                }
-
-                ToolbarItem(placement: .navigationBarTrailing) {
                     Menu {
                         Picker("Sort By", selection: $sortOption) {
                             ForEach(SortOption.allCases) { option in
@@ -102,6 +94,14 @@ struct TravelListView: View {
                         }
                     } label: {
                         Label("Sort", systemImage: "arrow.up.arrow.down.circle")
+                    }
+                }
+
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button {
+                        isShowingImportSheet = true
+                    } label: {
+                        Image(systemName: "photo.badge.plus")
                     }
                 }
 
