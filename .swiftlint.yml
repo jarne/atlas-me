@@ -1,2 +1,3 @@
 excluded:
   - AtlasMeUITests/SnapshotHelper.swift
+  - vendor/bundle
