@@ -1,27 +1,24 @@
-name: Lint app code
+name: Lint
 on: [push]
 jobs:
   lint:
-    name: Run SwiftLint
-    runs-on: macos-26
+    name: Lint (SwiftLint)
+    runs-on: ubuntu-latest
+    container: ghcr.io/realm/swiftlint:0.65.1
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Install SwiftLint
-        run: brew install swiftlint
-
-      - name: Run lint command
-        run: swiftlint lint
+      - name: Run SwiftLint
+        run: swiftlint lint --reporter github-actions-logging
   codestyle:
-    name: Run SwiftFormat
-    runs-on: macos-26
+    name: Style (SwiftFormat)
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Install SwiftFormat
-        run: brew install swiftformat
-
-      - name: Run style lint command
-        run: swiftformat --lint .
+      - name: Check using SwiftFormat
+        uses: docker://ghcr.io/nicklockwood/swiftformat:0.64.8
+        with:
+          args: --lint . --reporter github-actions-log
